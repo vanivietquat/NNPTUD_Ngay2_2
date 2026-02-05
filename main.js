@@ -5,7 +5,8 @@ async function getData() {
         let body = document.getElementById('table_body');
         body.innerHTML = '';
         for (const post of posts) {
-            body.innerHTML += `<tr>
+            let style = post.isDeleted ? 'style="text-decoration: line-through; color: #999;"' : '';
+            body.innerHTML += `<tr ${style}>
                 <td>${post.id}</td>
                 <td>${post.title}</td>
                 <td>${post.views}</td>
@@ -21,9 +22,16 @@ async function Save() {
     let id = document.getElementById('txt_id').value;
     let title = document.getElementById('txt_title').value;
     let views = document.getElementById('txt_views').value;
+    
+    if (!id) {
+        let res = await fetch('http://localhost:3000/posts');
+        let posts = await res.json();
+        let maxId = Math.max(...posts.map(p => parseInt(p.id)), 0);
+        id = String(maxId + 1);
+    }
+    
     let getItem = await fetch('http://localhost:3000/posts/' + id);
     if (getItem.ok) {
-        //edit
         let res = await fetch('http://localhost:3000/posts/'+id, {
             method: 'PUT',
             headers: {
@@ -36,6 +44,10 @@ async function Save() {
         })
         if (res.ok) {
             console.log("thanh cong");
+            document.getElementById('txt_id').value = '';
+            document.getElementById('txt_title').value = '';
+            document.getElementById('txt_views').value = '';
+            getData();
         }
     } else {
         //create
@@ -47,20 +59,32 @@ async function Save() {
             body: JSON.stringify({
                 id: id,
                 title: title,
-                views: views
+                views: views,
+                isDeleted: false
             })
         })
         if (res.ok) {
             console.log("thanh cong");
+            document.getElementById('txt_id').value = '';
+            document.getElementById('txt_title').value = '';
+            document.getElementById('txt_views').value = '';
+            getData();
         }
     }
 }
 async function Delete(id) {
     let res = await fetch('http://localhost:3000/posts/' + id, {
-        method: 'delete'
+        method: 'PUT',
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            isDeleted: true
+        })
     })
     if (res.ok) {
         console.log("xoa thanh cong");
+        getData();
     }
 }
 getData();

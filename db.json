@@ -2,29 +2,36 @@
   "$schema": "./node_modules/json-server/schema.json",
   "posts": [
     {
-      "id": "1",
-      "title": "a title",
-      "views": 100
+      "isDeleted": true,
+      "id": "1"
     },
     {
-      "id": "2",
-      "title": "another title",
-      "views": 200
+      "isDeleted": true,
+      "id": "2"
     },
     {
       "id": "3",
       "title": "another title",
-      "views": 200
+      "views": 200,
+      "isDeleted": false
     },
     {
       "id": "4",
       "title": "hahah",
-      "views": 900
+      "views": 900,
+      "isDeleted": false
     },
     {
-      "title": "ehehehehe",
+      "id": "7",
+      "title": "hohoho",
+      "views": "700",
+      "isDeleted": false
+    },
+    {
+      "id": "10",
+      "title": "KKKKK",
       "views": "100",
-      "id": "5"
+      "isDeleted": false
     }
   ],
   "comments": [
